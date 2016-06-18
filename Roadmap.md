@@ -1,6 +1,6 @@
 # HILTI/Spicy Development Roadmap
 
-The following collection contains a development roadmap for work on the HILTI/Spicy toolchain. There are a number of items that we will need to finish for an initial production release. In addition, there are many more in the “nice-to-have”, including many potential performance enhancements.  This is a “living document”, it will be updated as work progresses and new items show up. 
+The following collection contains a development roadmap for work on the HILTI/Spicy toolchain. There are a number of items that we will need to finish for an initial production release. In addition, there are many more in the “nice-to-have” category, including many potential performance enhancements.  This is a “living document”, it will be updated as work progresses and new items show up. 
 
 Given limited resources currently available for moving HILTI/Spicy forward, any help or support is appreciated. If you would like to work on any of this, please make yourself know on the [HILTI mailing list](http://mailman.icsi.berkeley.edu/mailman/listinfo/hilti). The mailing list is also generally the best place to ask any questions about design & implementation you may have.
 
