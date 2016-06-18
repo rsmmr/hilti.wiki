@@ -23,7 +23,7 @@ The items are not further sorted.
 - Potentially port to other platforms as well.
 	- I’ve heard about an ARM port already …
 -  Investigate alternative libraries for generating ABI-specific function calls.
-	- Currently we abuse libffi, but support only exactly the case we need.
+	- Currently we abuse libffi, and support only exactly the cases we need.
 	- [llvm-abi](https://github.com/scross99/llvm-abi) looks promising.
 
 ## Overall Code Cleanup
