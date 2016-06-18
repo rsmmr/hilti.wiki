@@ -46,8 +46,7 @@ The items are not further sorted.
 	- Needs particular attention to potential processing spikes that can lead to packet drops. 
 - `(!)`Develop process/support for profiling execution times consistently. 
 	- Necessary for pretty much any further development to understand impact of improvements and catch performance regressions.
-- `(!)` Ensure sure all tests work on all supported platforms.``
-	- Setup continous integration testing.
+- `(!)` Setup continuous integration testing and ensure all tests pass on all supported platforms.
 
 ## HILTI
 ### Compiler
