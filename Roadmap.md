@@ -98,6 +98,9 @@ The items are not further sorted.
 	- Create a meta-data framework for communicating knowledge between HILTI linker and compiler.
 	- Engage the code generator to emit meta data about usage that the linker can the use.
 
+- Notes:
+	- Could LLVM's new [ThinLTO](http://blog.llvm.org/2016/06/thinlto-scalable-and-incremental-lto.html) help us collecting cross-module information through it's "summary information"? 
+
 ### JIT
 - `(!)` Port from MCJIT to LLVM’s new “ORC”.
 - `(!)` Fix caching of compiled code to speed up startup times (see above)
