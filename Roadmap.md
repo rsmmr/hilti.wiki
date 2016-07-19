@@ -7,16 +7,18 @@ Given limited resources currently available for moving HILTI/Spicy forward, any 
 *Note*: The list is not comprehensive, it’s compiled from memory and older notes. We may very likely identify more pieces required for an initial production release than currently listed. 
 
 **Legend**:
-`(!)` Blocker for initial production release of Spicy.
+- `(!)` Blocker for initial production release of Spicy.
+- `(WIP)` Work on this has started. Ask the mailing list to learn more.
 
 The items are not further sorted. 
 
 
 ## Installation, Toolchain, and Platform Support
-- `(!)` Port to recent LLVM version. 
+- `(!)` `(WIP)` Port to recent LLVM version. 
 - `(!)` Add a Bro-style `configure` wrapper around the CMake setup.
-- `(!)` Remove dependency on custom LLVM installation. 
+- `(!)` `(WIP)` Remove dependency on custom LLVM installation. 
 	- HILTI used to require an LLVM installation that was compiled with libc++ due to C++11 trouble; by now libstdc++ might very well work as well. Likewise, it used to required the most recent clang, whereas now any  C++11 should hopefully be sufficient.
+	- `(WIP)` Add custom RTTI to AST infrastructure, so that we don't need an LLVM compiled with RTTI support.
 	- The goal should be to work out of the box with any recent standard LLVM libraries and C++11 compiler. 
 - `(!)` Port to FreeBSD, and generally also 32-bit platforms.
 	- Right now only 64-bit Linux and Darwin are supported
@@ -33,8 +35,10 @@ The items are not further sorted.
 	- C++ namespace and other IDs
 	- IDs in runtime library
 	- Bro plugin
-- Run`clang-format` (and potentially other clang tools) across the code base for consistency. 
+- `(WIP)` Run`clang-format` (and potentially other clang tools) across the code base for consistency. 
 - Some parts of the code base aren’t well documented, extend.
+- In `hilti/*`, `as<>/tryCast<>` should be `checkedCast<>`
+- Move macro usage in `hilti/instructions/` over to the preprocessing scheme that `biopic/operators/` uses.
 
 ## Stability & Robustness
 - `(!)` Validate the generated LLVM/machine code for irregular behavior. 
