@@ -66,6 +66,8 @@ The items are not further sorted.
 - `(!)` Emit debug information for gdb/lldb.
 	- See [Source Level Debugging with LLVM](http://llvm.org/docs/SourceLevelDebugging.html).
 	- Should carry through source information from upper layers compiling into HILTI.
+- Emit lifetime markers for stack objects, that should help the LLVM optimizer quite a bit.
+        - In fact, this means we also should *not* try to compress allocas in the HILTI code generator itself; it seem that LLVM can actually perform better if unrelated allocas remain separate (e.g., for alias analysis). 
 - Improve reference counting performance through LLVM stack maps.
 - Emit alias information for LLVM.
 	- See [LLVM Alias Analysis Infrastructure](http://llvm.org/docs/AliasAnalysis.html).
