@@ -16,6 +16,8 @@ The items are not further sorted.
 ## Installation, Toolchain, and Platform Support
 - `(!)` `(WIP)` Port to recent LLVM version. 
 - `(!)` Add a Bro-style `configure` wrapper around the CMake setup, including add compile-time feature checks for optional functionality & dependencies 
+- `(!)` Add `make install` support for installing the right pieces system-wide, including header files for compiling against the libraries
+    - Ideally, this includes cleaning up header files first; see the task in "Code Cleanup" below
 - `(!)` `(WIP)` Remove dependency on custom LLVM installation. 
 	- HILTI used to require an LLVM installation that was compiled with libc++ due to C++11 trouble; by now libstdc++ might very well work as well. Likewise, it used to required the most recent clang, whereas now any  C++11 should hopefully be sufficient.
 	- `(WIP)` Add custom RTTI to AST infrastructure, so that we don't need an LLVM compiled with RTTI support.
