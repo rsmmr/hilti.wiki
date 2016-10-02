@@ -15,7 +15,7 @@ The items are not further sorted.
 
 ## Installation, Toolchain, and Platform Support
 - `(!)` `(WIP)` Port to recent LLVM version. 
-- `(!)` Add a Bro-style `configure` wrapper around the CMake setup.
+- `(!)` Add a Bro-style `configure` wrapper around the CMake setup, including add compile-time feature checks for optional functionality & dependencies 
 - `(!)` `(WIP)` Remove dependency on custom LLVM installation. 
 	- HILTI used to require an LLVM installation that was compiled with libc++ due to C++11 trouble; by now libstdc++ might very well work as well. Likewise, it used to required the most recent clang, whereas now any  C++11 should hopefully be sufficient.
 	- `(WIP)` Add custom RTTI to AST infrastructure, so that we don't need an LLVM compiled with RTTI support.
@@ -38,7 +38,8 @@ The items are not further sorted.
 - `(WIP)` Run`clang-format` (and potentially other clang tools) across the code base for consistency. 
 - Some parts of the code base aren’t well documented, extend.
 - In `hilti/*`, `as<>/tryCast<>` should be `checkedCast<>`
-- Move macro usage in `hilti/instructions/` over to the preprocessing scheme that `biopic/operators/` uses.
+- `(WIP)` Move macro usage in `hilti/instructions/` over to the preprocessing scheme that `biopic/operators/` uses.
+- Clean up the include files, it's quite a mess right now what's internal vs public; and what host applications need to include for (1) linking against libhilti and (2) JITing code.
 
 ## Stability & Robustness
 - `(!)` Validate the generated LLVM/machine code for irregular behavior. 
