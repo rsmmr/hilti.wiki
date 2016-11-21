@@ -14,14 +14,8 @@ The items are not further sorted.
 
 
 ## Installation, Toolchain, and Platform Support
-- `(!)` `(WIP)` Port to recent LLVM version. 
-- `(!)` Add a Bro-style `configure` wrapper around the CMake setup, including add compile-time feature checks for optional functionality & dependencies 
 - `(!)` Add `make install` support for installing the right pieces system-wide, including header files for compiling against the libraries
     - Ideally, this includes cleaning up header files first; see the task in "Code Cleanup" below
-- `(!)` `(WIP)` Remove dependency on custom LLVM installation. 
-	- HILTI used to require an LLVM installation that was compiled with libc++ due to C++11 trouble; by now libstdc++ might very well work as well. Likewise, it used to required the most recent clang, whereas now any  C++11 should hopefully be sufficient.
-	- `(WIP)` Add custom RTTI to AST infrastructure, so that we don't need an LLVM compiled with RTTI support.
-	- The goal should be to work out of the box with any recent standard LLVM libraries and C++11 compiler. 
 - `(!)` Port to FreeBSD, and generally also 32-bit platforms.
 	- Right now only 64-bit Linux and Darwin are supported
 - Potentially port to other platforms as well.
@@ -31,16 +25,8 @@ The items are not further sorted.
 	- [llvm-abi](https://github.com/scross99/llvm-abi) looks promising.
 
 ## Overall Code Cleanup
-- `(!)` Rename BinPAC++ to Spicy across the codebase. Includes:
-	- Source file extension (`*.pac2` -\> `*.spicy`)
-	- Binaries and library names (`pac-*` -\> `spicy-*`)
-	- C++ namespace and other IDs
-	- IDs in runtime library
-	- Bro plugin
-- `(WIP)` Run`clang-format` (and potentially other clang tools) across the code base for consistency. 
 - Some parts of the code base aren’t well documented, extend.
 - In `hilti/*`, `as<>/tryCast<>` should be `checkedCast<>`
-- `(WIP)` Move macro usage in `hilti/instructions/` over to the preprocessing scheme that `biopic/operators/` uses.
 - Clean up the include files, it's quite a mess right now what's internal vs public; and what host applications need to include for (1) linking against libhilti and (2) JITing code.
 
 ## Stability & Robustness
@@ -111,7 +97,6 @@ The items are not further sorted.
 	- Could LLVM's new [ThinLTO](http://blog.llvm.org/2016/06/thinlto-scalable-and-incremental-lto.html) help us collecting cross-module information through it's "summary information"? 
 
 ### JIT
-- `(!)` Port from MCJIT to LLVM’s new “ORC”.
 - `(!)` Fix caching of compiled code to speed up startup times (see above)
 
 ### Libhilti
@@ -133,7 +118,8 @@ The items are not further sorted.
 - The compiler generally generates quite inefficient code. In particular, it often includes code for functionality that a parser doesn’t actually need. That should be skipped, ideally though through HILTI-level optimizations, potentially with annotation from the Spicy compiler.
 
 ### Bro interface
-- Do we want to keep maintaining the script compiler?
+- The script compiler does not yet support the `when` statement.
+- Generally, reconsider how to integrate compiled scripts into Bro.
 
 ## justrx (HILTI’s custom regex library)
 -  `(!)` Assess alternatives that we could swap in for the custom library.
@@ -154,6 +140,6 @@ The items are not further sorted.
 	- Document host interface.
 	- Document builder API.
 - Developer manual
-	 - Document the various subsystems.
+	- Document the various subsystems.
 	- Document coding conventions.
 	- Document debugging and profiling support.
