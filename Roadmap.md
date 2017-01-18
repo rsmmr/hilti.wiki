@@ -107,6 +107,7 @@ The items are not further sorted.
 ### Language
 - Add automatic expiration to containers.
 - Add timers for scheduling code.
+- Extend bytes types with indexing/slicing operators for byte-level manipulations (example use case: calculating checksums)
 
 ### Compiler
 - `(!)` Add comprehensive error checking for input files.
