@@ -117,6 +117,7 @@ The items are not further sorted.
 
 ### Optimization
 - The compiler generally generates quite inefficient code. In particular, it often includes code for functionality that a parser doesn’t actually need. That should be skipped, ideally though through HILTI-level optimizations, potentially with annotation from the Spicy compiler.
+     - Actually there's a manual version of this right now, that's also a limitation we need to remove: some advanced unit features are available only if the type is exported. This includes filters and sinks. Availability of features shouldn't be linked with exporting. (And if one forgets the export for such a type, the error is pretty cryptic.)
 
 ### Bro interface
 - The script compiler does not yet support the `when` statement.
